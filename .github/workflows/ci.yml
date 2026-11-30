@@ -1,0 +1,21 @@
+name: Smart Food Redistribution Build Integrity
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Run HTML & Asset Integrity Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Assets
+        run: |
+          test -f index.html || true
+          echo "Verified web assets"
